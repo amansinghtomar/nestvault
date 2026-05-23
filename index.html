@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NestVault — Find Your Dream Home</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --dark: #0E0F11;
+    --dark2: #161820;
+    --dark3: #1E2028;
+    --dark4: #252830;
+    --slate: #2E3240;
+    --muted: #6B7280;
+    --text: #F0EEE8;
+    --text2: #B8B4A8;
+    --border: rgba(201,168,76,0.15);
+    --border2: rgba(201,168,76,0.3);
+    --white: #FFFFFF;
+    --radius: 12px;
+    --radius-lg: 20px;
+    --shadow: 0 8px 40px rgba(0,0,0,0.4);
+    --transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+  }
+  .light-mode {
+    --dark: #F5F3EE;
+    --dark2: #ECEAE4;
+    --dark3: #E2E0DA;
+    --dark4: #D8D6D0;
+    --slate: #C8C6C0;
+    --muted: #6B7280;
+    --text: #1A1A1A;
+    --text2: #4B4B4B;
+    --border: rgba(201,168,76,0.2);
+    --border2: rgba(201,168,76,0.4);
+    --shadow: 0 8px 40px rgba(0,0,0,0.12);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--dark); color: var(--text); line-height: 1.6; overflow-x: hidden; }
+  h1,h2,h3 { font-family: 'Playfair Display', serif; }
+  a { text-decoration: none; color: inherit; }
+  img { max-width: 100%; }
+  section { padding: 80px 0; }
+  .container { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+  .gold { color: var(--gold); }
+  .tag { display: inline-block; background: rgba(201,168,76,0.12); color: var(--gold); border: 1px solid var(--border2); border-radius: 100px; padding: 4px 14px; font-size: 12px; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 16px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 28px; border-radius: 8px; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500; cursor: pointer; border: none; transition: var(--transition); }
+  .btn-gold { background: var(--gold); color: #0E0F11; }
+  .btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-outline { background: transparent; color: var(--gold); border: 1px solid var(--gold); }
+  .btn-outline:hover { background: var(--gold); color: #0E0F11; }
+  .btn-ghost { background: rgba(255,255,255,0.06); color: var(--text); border: 1px solid var(--border); }
+  .btn-ghost:hover { background: rgba(255,255,255,0.12); }
+  .section-header { text-align: center; margin-bottom: 56px; }
+  .section-header h2 { font-size: clamp(28px, 4vw, 42px); font-weight: 600; margin-bottom: 12px; }
+  .section-header p { color: var(--text2); font-size: 16px; max-width: 500px; margin: 0 auto; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .card { background: var(--dark2); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; transition: var(--transition); }
+  .card:hover { border-color: var(--border2); transform: translateY(-4px); box-shadow: var(--shadow); }
+
+  /* LOADER */
+  #loader { position: fixed; inset: 0; background: var(--dark); z-index: 9999; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 20px; transition: opacity 0.5s; }
+  .loader-logo { font-family: 'Playfair Display', serif; font-size: 32px; color: var(--gold); }
+  .loader-bar { width: 200px; height: 2px; background: var(--dark3); border-radius: 2px; overflow: hidden; }
+  .loader-fill { height: 100%; background: var(--gold); border-radius: 2px; animation: fill 1.5s ease forwards; }
+  @keyframes fill { from { width: 0 } to { width: 100% } }
+
+  /* NAVBAR */
+  nav { position: sticky; top: 0; z-index: 1000; background: rgba(14,15,17,0.92); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
+  .light-mode nav { background: rgba(245,243,238,0.92); }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--gold); font-weight: 700; }
+  .nav-logo span { color: var(--text); }
+  .nav-links { display: flex; align-items: center; gap: 4px; }
+  .nav-links a { padding: 6px 12px; border-radius: 6px; font-size: 13px; color: var(--text2); transition: var(--transition); white-space: nowrap; }
+  .nav-links a:hover, .nav-links a.active { color: var(--gold); background: rgba(201,168,76,0.08); }
+  .nav-actions { display: flex; align-items: center; gap: 12px; }
+  .nav-icon-btn { background: none; border: none; color: var(--text2); cursor: pointer; font-size: 18px; padding: 6px; border-radius: 6px; transition: var(--transition); }
+  .nav-icon-btn:hover { color: var(--gold); }
+  #hamburger { display: none; }
+  .mobile-nav { display: none; }
+
+  /* HERO */
+  #home { padding: 0; min-height: 100vh; display: flex; align-items: center; position: relative; overflow: hidden; background: var(--dark); }
+  .hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 60% 40%, rgba(201,168,76,0.08) 0%, transparent 70%), linear-gradient(135deg, var(--dark) 0%, var(--dark2) 100%); }
+  .hero-pattern { position: absolute; inset: 0; background-image: radial-gradient(circle, rgba(201,168,76,0.06) 1px, transparent 1px); background-size: 40px 40px; }
+  .hero-content { position: relative; z-index: 1; max-width: 720px; }
+  .hero-content h1 { font-size: clamp(36px, 6vw, 72px); line-height: 1.1; margin-bottom: 20px; }
+  .hero-content h1 em { font-style: italic; color: var(--gold); }
+  .hero-content p { font-size: 18px; color: var(--text2); margin-bottom: 40px; max-width: 480px; }
+  .hero-stats { display: flex; gap: 40px; margin-top: 48px; }
+  .hero-stat h3 { font-family: 'Playfair Display', serif; font-size: 28px; color: var(--gold); }
+  .hero-stat p { font-size: 13px; color: var(--text2); }
+  .search-box { background: var(--dark2); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 28px; margin-top: 40px; }
+  .search-tabs { display: flex; gap: 8px; margin-bottom: 20px; }
+  .search-tab { padding: 8px 20px; border-radius: 6px; font-size: 13px; font-weight: 500; cursor: pointer; border: 1px solid var(--border); color: var(--text2); background: transparent; transition: var(--transition); }
+  .search-tab.active { background: var(--gold); color: #0E0F11; border-color: var(--gold); }
+  .search-fields { display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 12px; }
+  .search-field { display: flex; flex-direction: column; gap: 4px; }
+  .search-field label { font-size: 11px; color: var(--text2); text-transform: uppercase; letter-spacing: 0.08em; }
+  .search-field input, .search-field select { background: var(--dark3); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 14px; outline: none; transition: var(--transition); }
+  .search-field input:focus, .search-field select:focus { border-color: var(--gold); }
+  .search-field select option { background: var(--dark3); }
+
+  /* PROPERTIES */
+  #buy, #rent { background: var(--dark); }
+  .prop-card { background: var(--dark2); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; transition: var(--transition); cursor: pointer; }
+  .prop-card:hover { border-color: var(--border2); transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+  .prop-img { position: relative; height: 220px; overflow: hidden; background: var(--dark3); }
+  .prop-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+  .prop-card:hover .prop-img img { transform: scale(1.06); }
+  .prop-badge { position: absolute; top: 12px; left: 12px; background: var(--gold); color: #0E0F11; font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 4px; }
+  .prop-badge.verified { background: #16A34A; color: white; }
+  .prop-badge.new { background: #2563EB; color: white; }
+  .prop-fav { position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; background: rgba(14,15,17,0.7); backdrop-filter: blur(10px); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: var(--transition); border: none; color: var(--text2); }
+  .prop-fav:hover, .prop-fav.active { color: #EF4444; }
+  .prop-body { padding: 20px; }
+  .prop-price { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--gold); font-weight: 600; }
+  .prop-price span { font-size: 13px; color: var(--text2); font-family: 'DM Sans', sans-serif; font-weight: 400; }
+  .prop-name { font-size: 15px; font-weight: 500; margin: 6px 0 4px; }
+  .prop-loc { font-size: 13px; color: var(--text2); display: flex; align-items: center; gap: 4px; }
+  .prop-meta { display: flex; gap: 16px; margin: 14px 0; padding: 14px 0; border-top: 1px solid var(--border); }
+  .prop-meta-item { font-size: 12px; color: var(--text2); display: flex; align-items: center; gap: 4px; }
+  .prop-meta-item i { color: var(--gold); font-size: 14px; }
+  .prop-actions { display: flex; gap: 8px; }
+  .prop-actions .btn { flex: 1; justify-content: center; padding: 10px 16px; font-size: 13px; }
+  .filter-bar { display: flex; gap: 12px; margin-bottom: 32px; flex-wrap: wrap; align-items: center; }
+  .filter-chip { padding: 7px 16px; border-radius: 100px; font-size: 13px; border: 1px solid var(--border); color: var(--text2); background: transparent; cursor: pointer; transition: var(--transition); }
+  .filter-chip:hover, .filter-chip.active { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.08); }
+
+  /* BUILDERS */
+  #builders { background: var(--dark2); }
+  .builder-card { background: var(--dark3); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 28px; text-align: center; transition: var(--transition); }
+  .builder-card:hover { border-color: var(--border2); transform: translateY(-4px); }
+  .builder-avatar { width: 70px; height: 70px; border-radius: 50%; background: linear-gradient(135deg, var(--gold), var(--gold-light)); display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 22px; color: #0E0F11; font-weight: 700; margin: 0 auto 16px; }
+  .builder-name { font-size: 17px; font-weight: 600; margin-bottom: 4px; }
+  .builder-rating { color: var(--gold); font-size: 13px; margin-bottom: 16px; }
+  .builder-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0; }
+  .builder-stat { background: var(--dark4); border-radius: 8px; padding: 10px; }
+  .builder-stat .num { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--gold); }
+  .builder-stat .lbl { font-size: 11px; color: var(--text2); }
+
+  /* PROJECTS */
+  #projects { background: var(--dark); }
+  .project-card { background: var(--dark2); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; transition: var(--transition); }
+  .project-card:hover { border-color: var(--border2); transform: translateY(-4px); box-shadow: var(--shadow); }
+  .project-img { height: 200px; overflow: hidden; position: relative; background: var(--dark3); }
+  .project-img img { width: 100%; height: 100%; object-fit: cover; }
+  .project-status { position: absolute; top: 12px; right: 12px; background: rgba(14,15,17,0.85); border: 1px solid var(--border2); color: var(--gold); font-size: 11px; padding: 3px 10px; border-radius: 4px; }
+  .project-body { padding: 20px; }
+  .project-builder { font-size: 12px; color: var(--gold); font-weight: 500; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .project-name { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+  .project-price { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--text); margin-bottom: 12px; }
+  .project-amenities { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+  .amenity-tag { font-size: 11px; background: var(--dark4); border: 1px solid var(--border); border-radius: 4px; padding: 3px 8px; color: var(--text2); }
+  .project-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 14px; border-top: 1px solid var(--border); }
+  .project-footer span { font-size: 12px; color: var(--text2); }
+
+  /* FLATS SOCIETY */
+  #flats { background: var(--dark2); }
+  .society-card { background: var(--dark3); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; transition: var(--transition); }
+  .society-card:hover { border-color: var(--border2); }
+  .society-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; }
+  .society-name { font-size: 17px; font-weight: 600; }
+  .society-rating { display: flex; align-items: center; gap: 4px; color: var(--gold); font-size: 14px; font-weight: 600; }
+  .society-features { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 16px 0; }
+  .society-feat { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text2); }
+  .society-feat i { color: var(--gold); width: 16px; }
+  .feat-check { color: #16A34A !important; }
+  .feat-x { color: #EF4444 !important; }
+  .society-nearby { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
+  .society-nearby h4 { font-size: 12px; color: var(--text2); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; }
+  .nearby-item { font-size: 13px; display: flex; justify-content: space-between; margin-bottom: 4px; }
+  .nearby-dist { color: var(--gold); font-size: 12px; }
+
+  /* LOCALITIES */
+  #localities { background: var(--dark); }
+  .locality-card { background: var(--dark2); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; transition: var(--transition); }
+  .locality-card:hover { border-color: var(--border2); transform: translateY(-3px); }
+  .locality-name { font-size: 18px; font-weight: 600; margin-bottom: 4px; }
+  .locality-city { font-size: 13px; color: var(--text2); margin-bottom: 20px; }
+  .score-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .score-label { font-size: 12px; color: var(--text2); width: 110px; flex-shrink: 0; }
+  .score-bar { flex: 1; height: 6px; background: var(--dark4); border-radius: 3px; overflow: hidden; }
+  .score-fill { height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold-light)); border-radius: 3px; transition: width 1s ease; }
+  .score-val { font-size: 12px; color: var(--gold); width: 30px; text-align: right; font-weight: 600; }
+  .locality-price { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
+  .price-trend { font-size: 12px; color: #16A34A; font-weight: 600; }
+  .price-down { color: #EF4444 !important; }
+
+  /* MARKET INSIGHTS */
+  #market-insights { background: var(--dark2); }
+  .insights-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 24px; }
+  .insight-big { background: var(--dark3); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 28px; }
+  .insight-stat-card { background: var(--dark3); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; }
+  .insight-num { font-family: 'Playfair Display', serif; font-size: 36px; color: var(--gold); margin-bottom: 4px; }
+  .insight-lbl { font-size: 13px; color: var(--text2); }
+  .mini-chart { height: 160px; position: relative; margin-top: 20px; }
+  .chart-bars { display: flex; align-items: flex-end; gap: 6px; height: 140px; }
+  .chart-bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .chart-bar { width: 100%; background: linear-gradient(to top, var(--gold), rgba(201,168,76,0.3)); border-radius: 4px 4px 0 0; transition: height 0.8s ease; }
+  .chart-bar-lbl { font-size: 10px; color: var(--text2); }
+  .hotspot-list { margin-top: 20px; }
+  .hotspot-item { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .hotspot-item:last-child { border-bottom: none; }
+  .hotspot-name { font-size: 14px; font-weight: 500; }
+  .hotspot-pct { color: #16A34A; font-size: 13px; font-weight: 600; }
+
+  /* COMPARISON */
+  #compare { background: var(--dark); }
+  .compare-table { width: 100%; border-collapse: collapse; }
+  .compare-table th, .compare-table td { padding: 14px 20px; text-align: left; border-bottom: 1px solid var(--border); font-size: 14px; }
+  .compare-table th { background: var(--dark2); color: var(--gold); font-weight: 600; font-size: 13px; }
+  .compare-table tr:hover td { background: rgba(201,168,76,0.04); }
+  .compare-table td:first-child { color: var(--text2); font-size: 13px; }
+  .compare-table .highlight { color: var(--gold); font-weight: 600; }
+  .compare-wrapper { background: var(--dark2); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+
+  /* EMI CALCULATOR */
+  #emi { background: var(--dark2); }
+  .emi-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+  .emi-form { background: var(--dark3); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 32px; }
+  .emi-field { margin-bottom: 24px; }
+  .emi-field label { display: block; font-size: 13px; color: var(--text2); margin-bottom: 8px; }
+  .emi-field input[type="range"] { width: 100%; accent-color: var(--gold); }
+  .emi-field-top { display: flex; justify-content: space-between; align-items: center; }
+  .emi-val { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--gold); }
+  .emi-result { background: var(--dark3); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 32px; }
+  .emi-result-main { text-align: center; padding: 28px; background: var(--dark4); border-radius: var(--radius); margin-bottom: 24px; }
+  .emi-result-main .lbl { font-size: 13px; color: var(--text2); margin-bottom: 8px; }
+  .emi-result-main .amt { font-family: 'Playfair Display', serif; font-size: 40px; color: var(--gold); }
+  .emi-breakdown { display: flex; flex-direction: column; gap: 12px; }
+  .emi-row { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+  .emi-row:last-child { border-bottom: none; }
+  .emi-row .val { color: var(--gold); font-weight: 600; }
+  .donut-wrap { display: flex; justify-content: center; margin: 20px 0; }
+
+  /* TESTIMONIALS */
+  #testimonials { background: var(--dark); }
+  .testimonial-slider { position: relative; overflow: hidden; }
+  .testimonial-track { display: flex; gap: 24px; transition: transform 0.5s ease; }
+  .testimonial-card { min-width: calc(33.33% - 16px); background: var(--dark2); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 28px; flex-shrink: 0; }
+  .test-quote { font-size: 32px; color: var(--gold); margin-bottom: 12px; font-family: Georgia, serif; line-height: 1; }
+  .test-text { font-size: 15px; color: var(--text2); line-height: 1.7; margin-bottom: 20px; font-style: italic; }
+  .test-author { display: flex; align-items: center; gap: 12px; }
+  .test-avatar { width: 42px; height: 42px; border-radius: 50%; background: var(--dark4); display: flex; align-items: center; justify-content: center; font-size: 16px; color: var(--gold); font-weight: 600; }
+  .test-name { font-size: 14px; font-weight: 600; }
+  .test-role { font-size: 12px; color: var(--text2); }
+  .stars { color: var(--gold); font-size: 13px; margin-bottom: 8px; }
+  .slider-controls { display: flex; justify-content: center; gap: 12px; margin-top: 32px; }
+  .slider-btn { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border); background: var(--dark2); color: var(--text2); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: var(--transition); }
+  .slider-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .slider-dots { display: flex; gap: 8px; align-items: center; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--border); cursor: pointer; transition: var(--transition); }
+  .dot.active { background: var(--gold); width: 20px; border-radius: 4px; }
+
+  /* FAQ */
+  #about { background: var(--dark2); }
+  .faq-item { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin-bottom: 12px; }
+  .faq-q { display: flex; justify-content: space-between; align-items: center; padding: 18px 20px; cursor: pointer; font-size: 15px; font-weight: 500; transition: var(--transition); }
+  .faq-q:hover { background: rgba(201,168,76,0.05); }
+  .faq-q.open { color: var(--gold); }
+  .faq-icon { transition: transform 0.3s; font-size: 18px; color: var(--text2); flex-shrink: 0; }
+  .faq-q.open .faq-icon { transform: rotate(45deg); color: var(--gold); }
+  .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.35s ease; padding: 0 20px; font-size: 14px; color: var(--text2); line-height: 1.8; }
+  .faq-a.open { max-height: 200px; padding: 0 20px 18px; }
+
+  /* CONTACT */
+  #contact { background: var(--dark); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 48px; align-items: start; }
+  .contact-info h2 { font-size: 36px; margin-bottom: 16px; }
+  .contact-info p { color: var(--text2); margin-bottom: 32px; }
+  .contact-item { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 20px; }
+  .contact-icon { width: 44px; height: 44px; background: rgba(201,168,76,0.1); border: 1px solid var(--border2); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--gold); flex-shrink: 0; }
+  .contact-text h4 { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+  .contact-text p { font-size: 13px; color: var(--text2); margin: 0; }
+  .contact-form { background: var(--dark2); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 36px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { margin-bottom: 18px; }
+  .form-group label { display: block; font-size: 13px; color: var(--text2); margin-bottom: 6px; }
+  .form-group input, .form-group textarea, .form-group select { width: 100%; background: var(--dark3); border: 1px solid var(--border); border-radius: 8px; padding: 12px 16px; color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 14px; outline: none; transition: var(--transition); resize: vertical; }
+  .form-group input:focus, .form-group textarea:focus { border-color: var(--gold); }
+  .form-error { font-size: 12px; color: #EF4444; margin-top: 4px; display: none; }
+
+  /* FOOTER */
+  footer { background: var(--dark2); border-top: 1px solid var(--border); padding: 60px 0 30px; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 40px; margin-bottom: 48px; }
+  .footer-brand p { color: var(--text2); font-size: 14px; margin-top: 12px; max-width: 280px; line-height: 1.7; }
+  .footer-col h4 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text2); margin-bottom: 16px; }
+  .footer-col a { display: block; font-size: 14px; color: var(--text2); margin-bottom: 10px; transition: var(--transition); }
+  .footer-col a:hover { color: var(--gold); }
+  .footer-social { display: flex; gap: 10px; margin-top: 16px; }
+  .social-btn { width: 36px; height: 36px; border-radius: 8px; background: var(--dark3); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--text2); transition: var(--transition); }
+  .social-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .newsletter-form { display: flex; gap: 8px; margin-top: 12px; }
+  .newsletter-form input { flex: 1; background: var(--dark3); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 13px; outline: none; }
+  .newsletter-form input:focus { border-color: var(--gold); }
+  .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 24px; border-top: 1px solid var(--border); font-size: 13px; color: var(--text2); }
+
+  /* MODAL OVERLAY */
+  .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(8px); z-index: 2000; display: flex; align-items: center; justify-content: center; padding: 24px; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+  .modal { background: var(--dark2); border: 1px solid var(--border); border-radius: var(--radius-lg); width: 100%; max-width: 740px; max-height: 90vh; overflow-y: auto; transform: translateY(20px); transition: transform 0.3s; }
+  .modal-overlay.open .modal { transform: translateY(0); }
+  .modal-header { display: flex; justify-content: space-between; align-items: center; padding: 24px 28px; border-bottom: 1px solid var(--border); }
+  .modal-header h3 { font-size: 20px; }
+  .modal-close { background: none; border: none; color: var(--text2); cursor: pointer; font-size: 20px; padding: 4px; line-height: 1; transition: var(--transition); }
+  .modal-close:hover { color: var(--gold); }
+  .modal-body { padding: 28px; }
+  .modal-imgs { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; height: 260px; border-radius: var(--radius); overflow: hidden; margin-bottom: 24px; }
+  .modal-img-main { background: var(--dark3); }
+  .modal-img-main img { width: 100%; height: 100%; object-fit: cover; }
+  .modal-img-side { display: flex; flex-direction: column; gap: 10px; }
+  .modal-img-side div { flex: 1; background: var(--dark4); border-radius: 6px; overflow: hidden; }
+  .modal-img-side img { width: 100%; height: 100%; object-fit: cover; }
+  .modal-info-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+  .modal-info-item { background: var(--dark3); border-radius: 8px; padding: 12px; text-align: center; }
+  .modal-info-item .lbl { font-size: 11px; color: var(--text2); text-transform: uppercase; letter-spacing: 0.05em; }
+  .modal-info-item .val { font-size: 16px; font-weight: 600; margin-top: 4px; }
+  .modal-amenities { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .modal-amenity { display: flex; align-items: center; gap: 6px; font-size: 13px; background: var(--dark3); border: 1px solid var(--border); border-radius: 6px; padding: 6px 12px; }
+  .modal-amenity i { color: var(--gold); font-size: 14px; }
+  .modal-actions { display: flex; gap: 12px; margin-top: 24px; }
+  .modal-actions .btn { flex: 1; justify-content: center; }
+
+  /* LOGIN MODAL */
+  .auth-tabs { display: flex; border-bottom: 1px solid var(--border); margin-bottom: 28px; }
+  .auth-tab { flex: 1; padding: 14px; text-align: center; font-size: 15px; font-weight: 500; cursor: pointer; color: var(--text2); border-bottom: 2px solid transparent; transition: var(--transition); }
+  .auth-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+  .auth-panel { display: none; }
+  .auth-panel.active { display: block; }
+  .pw-wrap { position: relative; }
+  .pw-toggle { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--text2); cursor: pointer; font-size: 16px; }
+
+  /* TOAST */
+  #toast-container { position: fixed; bottom: 24px; right: 24px; z-index: 9999; display: flex; flex-direction: column; gap: 10px; }
+  .toast { background: var(--dark2); border: 1px solid var(--border2); border-radius: 10px; padding: 14px 20px; display: flex; align-items: center; gap: 12px; font-size: 14px; box-shadow: var(--shadow); animation: slideIn 0.3s ease; min-width: 280px; }
+  .toast-icon { font-size: 18px; }
+  .toast.success .toast-icon { color: #16A34A; }
+  .toast.error .toast-icon { color: #EF4444; }
+  .toast.info .toast-icon { color: var(--gold); }
+  @keyframes slideIn { from { transform: translateX(100px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+  @keyframes slideOut { from { transform: translateX(0); opacity: 1; } to { transform: translateX(100px); opacity: 0; } }
+
+  /* BACK TO TOP */
+  #back-top { position: fixed; bottom: 24px; left: 24px; width: 44px; height: 44px; background: var(--gold); color: #0E0F11; border: none; border-radius: 50%; cursor: pointer; font-size: 16px; display: none; align-items: center; justify-content: center; z-index: 999; transition: var(--transition); box-shadow: 0 4px 16px rgba(201,168,76,0.4); }
+  #back-top:hover { background: var(--gold-light); transform: translateY(-3px); }
+  #back-top.show { display: flex; }
+
+  /* ANIMATED COUNTERS */
+  .counter-section { background: var(--dark2); padding: 60px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .counter-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; text-align: center; }
+  .counter-item h3 { font-family: 'Playfair Display', serif; font-size: 42px; color: var(--gold); }
+  .counter-item p { font-size: 14px; color: var(--text2); }
+
+  /* RESPONSIVE */
+  @media (max-width: 1024px) {
+    .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .insights-grid { grid-template-columns: 1fr 1fr; }
+    .insights-grid .insight-big { grid-column: 1 / -1; }
+  }
+  @media (max-width: 768px) {
+    section { padding: 56px 0; }
+    .nav-links { display: none; }
+    #hamburger { display: flex; }
+    .mobile-nav { display: block; background: var(--dark2); border-bottom: 1px solid var(--border); }
+    .mobile-nav a { display: block; padding: 14px 24px; font-size: 15px; color: var(--text2); border-bottom: 1px solid var(--border); }
+    .grid-3, .grid-2, .grid-4, .emi-wrapper, .contact-grid, .search-fields { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 24px; }
+    .counter-grid { grid-template-columns: repeat(2, 1fr); }
+    .modal-imgs { grid-template-columns: 1fr; height: auto; }
+    .modal-img-side { display: none; }
+    .modal-info-grid { grid-template-columns: 1fr 1fr; }
+    .testimonial-card { min-width: calc(90% - 16px); }
+    .compare-table { font-size: 12px; }
+    .compare-table th, .compare-table td { padding: 10px 12px; }
+  }
+  @media (max-width: 480px) {
+    .hero-content h1 { font-size: 32px; }
+    .search-box { padding: 20px; }
+    .counter-grid { grid-template-columns: 1fr 1fr; }
+  }
+  /* SCROLL ANIMATIONS */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">NestVault</div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div id="toast-container"></div>
+
+<!-- BACK TO TOP -->
+<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-arrow-up"></i></button>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a class="nav-logo" href="#home">Nest<span>Vault</span></a>
+      <div class="nav-links" id="nav-links">
+        <a href="#home" class="active">Home</a>
+        <a href="#buy">Buy</a>
+        <a href="#rent">Rent</a>
+        <a href="#builders">Builders</a>
+        <a href="#projects">Projects</a>
+        <a href="#flats">Flats</a>
+        <a href="#localities">Localities</a>
+        <a href="#market-insights">Market</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <button class="nav-icon-btn" id="theme-toggle" title="Toggle theme"><i class="fas fa-moon" id="theme-icon"></i></button>
+        <button class="btn btn-gold" onclick="openModal('login-modal')" style="padding:8px 18px;font-size:13px;">Login / Sign Up</button>
+        <button class="nav-icon-btn" id="hamburger" onclick="toggleMobileNav()"><i class="fas fa-bars"></i></button>
+      </div>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobile-nav" style="display:none;">
+    <a href="#home" onclick="toggleMobileNav()">Home</a>
+    <a href="#buy" onclick="toggleMobileNav()">Buy</a>
+    <a href="#rent" onclick="toggleMobileNav()">Rent</a>
+    <a href="#builders" onclick="toggleMobileNav()">Builders</a>
+    <a href="#projects" onclick="toggleMobileNav()">Projects</a>
+    <a href="#flats" onclick="toggleMobileNav()">Flats</a>
+    <a href="#localities" onclick="toggleMobileNav()">Localities</a>
+    <a href="#market-insights" onclick="toggleMobileNav()">Market Insights</a>
+    <a href="#about" onclick="toggleMobileNav()">About</a>
+    <a href="#contact" onclick="toggleMobileNav()">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="container">
+    <div class="hero-content reveal">
+      <div class="tag">India's Premium Property Portal</div>
+      <h1>Find Your<br><em>Dream Home</em><br>Today</h1>
+      <p>Discover verified properties across India's top cities. Buy, rent, or invest with complete transparency.</p>
+      <div class="search-box">
+        <div class="search-tabs">
+          <button class="search-tab active" onclick="setSearchTab(this,'buy')">Buy</button>
+          <button class="search-tab" onclick="setSearchTab(this,'rent')">Rent</button>
+          <button class="search-tab" onclick="setSearchTab(this,'pg')">PG / Co-living</button>
+        </div>
+        <div class="search-fields">
+          <div class="search-field">
+            <label>Location</label>
+            <input type="text" placeholder="City, locality, landmark..." id="search-loc">
+          </div>
+          <div class="search-field">
+            <label>Budget</label>
+            <select id="search-budget">
+              <option>Any Budget</option>
+              <option>Under ₹30 Lakh</option>
+              <option>₹30L – ₹60L</option>
+              <option>₹60L – ₹1 Cr</option>
+              <option>₹1 Cr – ₹2 Cr</option>
+              <option>Above ₹2 Cr</option>
+            </select>
+          </div>
+          <div class="search-field">
+            <label>Property Type</label>
+            <select>
+              <option>All Types</option>
+              <option>Apartment</option>
+              <option>Villa</option>
+              <option>Plot</option>
+              <option>Commercial</option>
+              <option>Builder Floor</option>
+            </select>
+          </div>
+          <button class="btn btn-gold" onclick="doSearch()" style="align-self:flex-end;white-space:nowrap;">
+            <i class="fas fa-search"></i> Search
+          </button>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><h3 class="counter" data-target="12500">0</h3><p>Verified Listings</p></div>
+        <div class="hero-stat"><h3 class="counter" data-target="850">0</h3><p>Trusted Builders</p></div>
+        <div class="hero-stat"><h3 class="counter" data-target="40">0</h3><p>Cities Covered</p></div>
+        <div class="hero-stat"><h3 class="counter" data-target="98">0</h3><p>% Satisfaction</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED LISTINGS - BUY -->
+<section id="buy">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="tag">Properties For Sale</div>
+      <h2>Featured Listings</h2>
+      <p>Curated properties from verified sellers and trusted builders</p>
+    </div>
+    <div class="filter-bar reveal">
+      <button class="filter-chip active" onclick="filterProp(this,'all')">All</button>
+      <button class="filter-chip" onclick="filterProp(this,'apartment')">Apartment</button>
+      <button class="filter-chip" onclick="filterProp(this,'villa')">Villa</button>
+      <button class="filter-chip" onclick="filterProp(this,'commercial')">Commercial</button>
+      <button class="filter-chip" onclick="filterProp(this,'plot')">Plot</button>
+      <button class="filter-chip" onclick="filterProp(this,'budget')">Budget</button>
+    </div>
+    <div class="grid-3" id="buy-grid">
+      <!-- Injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- COUNTER SECTION -->
+<div class="counter-section" id="counter-section">
+  <div class="container">
+    <div class="counter-grid">
+      <div class="counter-item"><h3 class="counter2" data-target="25000">0</h3><p>Happy Families</p></div>
+      <div class="counter-item"><h3 class="counter2" data-target="1200">0</h3><p>Projects Delivered</p></div>
+      <div class="counter-item"><h3 class="counter2" data-target="500">0</h3><p>Builder Partners</p></div>
+      <div class="counter-item"><h3 class="counter2" data-target="15">0</h3><p>Years of Excellence</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- RENT SECTION -->
+<section id="rent">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="tag">Properties For Rent</div>
+      <h2>Rental Properties</h2>
+      <p>Find the perfect home for your next chapter</p>
+    </div>
+    <div class="grid-3" id="rent-grid"></div>
+  </div>
+</section>
+
+<!-- BUILDERS -->
+<section id="builders">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="tag">Trusted Partners</div>
+      <h2>Top Builders</h2>
+      <p>Partner with India's most trusted real estate developers</p>
+    </div>
+    <div class="grid-4" id="builders-grid"></div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="tag">New Launches</div>
+      <h2>Latest Projects</h2>
+      <p>Upcoming and ongoing projects from top developers</p>
+    </div>
+    <div class="grid-3" id="projects-grid"></div>
+  </div>
+</section>
+
+<!-- FLATS & SOCIETY -->
+<section id="flats">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="tag">Society Info</div>
+      <h2>Top Societies</h2>
+      <p>Detailed society information to help you decide</p>
+    </div>
+    <div class="grid-3" id="flats-grid"></div>
+  </div>
+</section>
+
+<!-- LOCALITIES -->
+<section id="localities">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="tag">Explore Areas</div>
+      <h2>Locality Insights</h2>
+      <p>Data-driven scores to find your perfect neighbourhood</p>
+    </div>
+    <div class="grid-3" id="localities-grid"></div>
+  </div>
+</section>
+
+<!-- MARKET INSIGHTS -->
+<section id="market-insights">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="tag">Analytics</div>
+      <h2>Market Insights</h2>
+      <p>Real-time data to make smarter property decisions</p>
+    </div>
+    <div class="insights-grid reveal">
+      <div class="insight-big">
+        <h3 style="font-size:18px;margin-bottom:4px;">Price Trend — Pune</h3>
+        <p style="font-size:13px;color:var(--text2);">Average price per sq ft (₹) over last 6 months</p>
+        <div class="mini-chart">
+          <div class="chart-bars" id="chart-bars"></div>
+        </div>
+      </div>
+      <div class="insight-stat-card">
+        <div class="insight-num" id="avg-price">₹7,240</div>
+        <div class="insight-lbl">Avg Price / Sq Ft (Pune)</div>
+        <div style="margin-top:20px;">
+          <div style="font-size:13px;color:var(--text2);margin-bottom:6px;">YoY Growth</div>
+          <div style="font-size:22px;color:#16A34A;font-weight:600;">+12.4%</div>
+        </div>
+        <div style="margin-top:20px;">
+          <div style="font-size:13px;color:var(--text2);margin-bottom:6px;">Rental Yield</div>
+          <div style="font-size:22px;color:var(--gold);font-weight:600;font-family:'Playfair Display',serif;">3.8%</div>
+        </div>
+      </div>
+      <div class="insight-stat-card">
+        <div style="font-size:14px;font-weight:600;margin-bottom:16px;">Investment Hotspots</div>
+        <div class="hotspot-list">
+          <div class="hotspot-item"><span class="hotspot-name">Hinjewadi</span><span class="hotspot-pct">+18%</span></div>
+          <div class="hotspot-item"><span class="hotspot-name">Wakad</span><span class="hotspot-pct">+15%</span></div>
+          <div class="hotspot-item"><span class="hotspot-name">Baner</span><span class="hotspot-pct">+13%</span></div>
+          <div class="hotspot-item"><span class="hotspot-name">Kharadi</span><span class="hotspot-pct">+11%</span></div>
+          <div class="hotspot-item"><span class="hotspot-name">Undri</span><span class="hotspot-pct">+9%</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROPERTY COMPARISON -->
+<section id="compare">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="tag">Side by Side</div>
+      <h2>Compare Properties</h2>
+      <p>Evaluate your options with detailed side-by-side comparison</p>
+    </div>
+    <div class="compare-wrapper reveal">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>Prestige Towers 3BHK</th>
+            <th>Godrej Emerald 2BHK</th>
+            <th>Shapoorji Galaxy 3BHK</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Price</td><td class="highlight">₹1.4 Crore</td><td>₹88 Lakh</td><td>₹1.1 Crore</td></tr>
+          <tr><td>Area</td><td>1,450 sq ft</td><td>940 sq ft</td><td class="highlight">1,280 sq ft</td></tr>
+          <tr><td>Location</td><td>Baner, Pune</td><td>Kharadi, Pune</td><td>Hinjewadi, Pune</td></tr>
+          <tr><td>Builder</td><td>Prestige Group</td><td>Godrej Properties</td><td>Shapoorji Pallonji</td></tr>
+          <tr><td>Possession</td><td>Dec 2025</td><td class="highlight">Ready to Move</td><td>Mar 2026</td></tr>
+          <tr><td>Parking</td><td class="highlight">2 Covered</td><td>1 Covered</td><td>1 Covered</td></tr>
+          <tr><td>Gym</td><td><i class="fas fa-check" style="color:#16A34A"></i></td><td><i class="fas fa-check" style="color:#16A34A"></i></td><td><i class="fas fa-check" style="color:#16A34A"></i></td></tr>
+          <tr><td>Pool</td><td><i class="fas fa-check" style="color:#16A34A"></i></td><td><i class="fas fa-times" style="color:#EF4444"></i></td><td><i class="fas fa-check" style="color:#16A34A"></i></td></tr>
+          <tr><td>Clubhouse</td><td><i class="fas fa-check" style="color:#16A34A"></i></td><td><i class="fas fa-check" style="color:#16A34A"></i></td><td><i class="fas fa-check" style="color:#16A34A"></i></td></tr>
+          <tr><td>Rating</td><td class="highlight">⭐ 4.7</td><td>⭐ 4.4</td><td>⭐ 4.5</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- EMI CALCULATOR -->
+<section id="emi">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="tag">Plan Your Finances</div>
+      <h2>EMI Calculator</h2>
+      <p>Calculate your monthly instalments in seconds</p>
+    </div>
+    <div class="emi-wrapper reveal">
+      <div class="emi-form">
+        <div class="emi-field">
+          <div class="emi-field-top">
+            <label>Loan Amount</label>
+            <span class="emi-val" id="loan-display">₹50,00,000</span>
+          </div>
+          <input type="range" id="loan-amt" min="500000" max="50000000" step="100000" value="5000000" oninput="calcEMI()">
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text2);margin-top:4px;"><span>₹5L</span><span>₹5 Cr</span></div>
+        </div>
+        <div class="emi-field">
+          <div class="emi-field-top">
+            <label>Interest Rate (per annum)</label>
+            <span class="emi-val" id="rate-display">8.5%</span>
+          </div>
+          <input type="range" id="interest" min="6" max="18" step="0.1" value="8.5" oninput="calcEMI()">
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text2);margin-top:4px;"><span>6%</span><span>18%</span></div>
+        </div>
+        <div class="emi-field">
+          <div class="emi-field-top">
+            <label>Loan Tenure</label>
+            <span class="emi-val" id="tenure-display">20 Years</span>
+          </div>
+          <input type="range" id="tenure" min="1" max="30" step="1" value="20" oninput="calcEMI()">
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text2);margin-top:4px;"><span>1 yr</span><span>30 yrs</span></div>
+        </div>
+      </div>
+      <div class="emi-result">
+        <div class="emi-result-main">
+          <div class="lbl">Monthly EMI</div>
+          <div class="amt" id="emi-monthly">₹43,391</div>
+        </div>
+        <canvas id="emi-donut" width="180" height="180" style="display:block;margin:0 auto 20px;"></canvas>
+        <div class="emi-breakdown">
+          <div class="emi-row"><span>Principal Amount</span><span class="val" id="emi-principal">₹50,00,000</span></div>
+          <div class="emi-row"><span>Total Interest</span><span class="val" id="emi-interest">₹54,13,840</span></div>
+          <div class="emi-row"><span>Total Amount Payable</span><span class="val" id="emi-total">₹1,04,13,840</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="tag">Happy Customers</div>
+      <h2>What They Say</h2>
+      <p>Real stories from real homeowners</p>
+    </div>
+    <div class="testimonial-slider reveal">
+      <div class="testimonial-track" id="test-track"></div>
+    </div>
+    <div class="slider-controls">
+      <button class="slider-btn" onclick="slideTest(-1)"><i class="fas fa-arrow-left"></i></button>
+      <div class="slider-dots" id="test-dots"></div>
+      <button class="slider-btn" onclick="slideTest(1)"><i class="fas fa-arrow-right"></i></button>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ / ABOUT -->
+<section id="about">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1.2fr;gap:60px;align-items:start;" class="reveal">
+      <div>
+        <div class="tag">Who We Are</div>
+        <h2 style="font-size:36px;margin-bottom:16px;">India's Most Trusted Property Platform</h2>
+        <p style="color:var(--text2);margin-bottom:20px;">NestVault connects millions of property seekers with verified listings, trusted builders, and expert advisors. Our mission is to make real estate transparent, accessible, and stress-free.</p>
+        <p style="color:var(--text2);margin-bottom:32px;">Founded in 2010, we've helped over 25,000 families find their dream homes across 40+ cities in India.</p>
+        <div style="display:flex;gap:16px;flex-wrap:wrap;">
+          <button class="btn btn-gold">Our Story</button>
+          <button class="btn btn-outline">Our Team</button>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-size:22px;margin-bottom:24px;">Frequently Asked Questions</h3>
+        <div id="faq-container"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid reveal">
+      <div class="contact-info">
+        <div class="tag">Get In Touch</div>
+        <h2>Let's Find Your<br><em>Perfect Home</em></h2>
+        <p>Our team of experts is ready to guide you through every step of your property journey.</p>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div class="contact-text"><h4>Our Office</h4><p>Baner Road, Pune – 411045, Maharashtra</p></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-phone"></i></div>
+          <div class="contact-text"><h4>Call Us</h4><p>+91 20 4567 8900</p></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+          <div class="contact-text"><h4>Email</h4><p>hello@nestvault.in</p></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-clock"></i></div>
+          <div class="contact-text"><h4>Working Hours</h4><p>Mon – Sat: 9:00 AM – 7:00 PM</p></div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <h3 style="font-size:22px;margin-bottom:24px;">Send Us a Message</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" id="c-name" placeholder="Aman Sharma">
+            <div class="form-error" id="c-name-err">Name is required</div>
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" id="c-phone" placeholder="+91 98765 43210">
+            <div class="form-error" id="c-phone-err">Valid phone required</div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="c-email" placeholder="aman@example.com">
+          <div class="form-error" id="c-email-err">Valid email required</div>
+        </div>
+        <div class="form-group">
+          <label>I'm Interested In</label>
+          <select id="c-interest" style="width:100%;background:var(--dark3);border:1px solid var(--border);border-radius:8px;padding:12px 16px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;outline:none;">
+            <option>Buying a Property</option>
+            <option>Renting a Property</option>
+            <option>Selling My Property</option>
+            <option>Investment Advice</option>
+            <option>Home Loan Assistance</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea id="c-msg" rows="4" placeholder="Tell us more about what you're looking for..."></textarea>
+          <div class="form-error" id="c-msg-err">Message is required</div>
+        </div>
+        <button class="btn btn-gold" style="width:100%;justify-content:center;" onclick="submitContact()">
+          <i class="fas fa-paper-plane"></i> Send Message
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo" style="font-size:26px;">Nest<span style="color:var(--text);">Vault</span></div>
+        <p>India's most trusted real estate platform connecting buyers, sellers and renters since 2010.</p>
+        <div class="footer-social">
+          <a class="social-btn" href="#"><i class="fab fa-facebook-f"></i></a>
+          <a class="social-btn" href="#"><i class="fab fa-twitter"></i></a>
+          <a class="social-btn" href="#"><i class="fab fa-instagram"></i></a>
+          <a class="social-btn" href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a class="social-btn" href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Properties</h4>
+        <a href="#buy">Buy Property</a>
+        <a href="#rent">Rent Property</a>
+        <a href="#projects">New Projects</a>
+        <a href="#builders">Builders</a>
+        <a href="#flats">Societies</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#about">About Us</a>
+        <a href="#contact">Contact</a>
+        <a href="#">Careers</a>
+        <a href="#">Press</a>
+        <a href="#">Privacy Policy</a>
+      </div>
+      <div class="footer-col">
+        <h4>Newsletter</h4>
+        <p style="font-size:13px;color:var(--text2);margin-bottom:8px;">Get latest property updates and market insights.</p>
+        <div class="newsletter-form">
+          <input type="email" id="nl-email" placeholder="your@email.com">
+          <button class="btn btn-gold" style="padding:10px 16px;flex-shrink:0;" onclick="subscribeNewsletter()"><i class="fas fa-paper-plane"></i></button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 NestVault. All rights reserved.</span>
+      <span>Made with <i class="fas fa-heart" style="color:#EF4444;"></i> in Pune, India</span>
+    </div>
+  </div>
+</footer>
+
+<!-- PROPERTY DETAIL MODAL -->
+<div class="modal-overlay" id="prop-modal">
+  <div class="modal" style="max-width:820px;">
+    <div class="modal-header">
+      <h3 id="modal-title">Property Details</h3>
+      <button class="modal-close" onclick="closeModal('prop-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-imgs">
+        <div class="modal-img-main"><img id="modal-img-main" src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&q=80" alt="Property"></div>
+        <div class="modal-img-side">
+          <div><img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?w=300&q=70" alt="Room" style="width:100%;height:100%;object-fit:cover;"></div>
+          <div><img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=300&q=70" alt="Kitchen" style="width:100%;height:100%;object-fit:cover;"></div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;">
+        <div>
+          <div id="modal-price" style="font-family:'Playfair Display',serif;font-size:28px;color:var(--gold);"></div>
+          <div id="modal-name" style="font-size:18px;font-weight:600;margin-top:4px;"></div>
+          <div id="modal-loc" style="font-size:14px;color:var(--text2);"></div>
+        </div>
+        <span class="prop-badge verified">✓ Verified</span>
+      </div>
+      <div class="modal-info-grid">
+        <div class="modal-info-item"><div class="lbl">BHK</div><div class="val" id="modal-bhk"></div></div>
+        <div class="modal-info-item"><div class="lbl">Area</div><div class="val" id="modal-area"></div></div>
+        <div class="modal-info-item"><div class="lbl">Floor</div><div class="val" id="modal-floor"></div></div>
+        <div class="modal-info-item"><div class="lbl">Parking</div><div class="val" id="modal-parking"></div></div>
+        <div class="modal-info-item"><div class="lbl">Furnished</div><div class="val" id="modal-furnished"></div></div>
+        <div class="modal-info-item"><div class="lbl">Age</div><div class="val" id="modal-age"></div></div>
+      </div>
+      <h4 style="font-size:14px;margin-bottom:10px;color:var(--text2);text-transform:uppercase;letter-spacing:0.05em;">Amenities</h4>
+      <div class="modal-amenities">
+        <div class="modal-amenity"><i class="fas fa-swimming-pool"></i>Swimming Pool</div>
+        <div class="modal-amenity"><i class="fas fa-dumbbell"></i>Gym</div>
+        <div class="modal-amenity"><i class="fas fa-shield-alt"></i>24/7 Security</div>
+        <div class="modal-amenity"><i class="fas fa-car"></i>Parking</div>
+        <div class="modal-amenity"><i class="fas fa-wifi"></i>High Speed WiFi</div>
+        <div class="modal-amenity"><i class="fas fa-tree"></i>Garden</div>
+        <div class="modal-amenity"><i class="fas fa-gamepad"></i>Clubhouse</div>
+        <div class="modal-amenity"><i class="fas fa-fire-extinguisher"></i>Fire Safety</div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-gold" onclick="showToast('Visit scheduled! Our agent will contact you.','success');closeModal('prop-modal')"><i class="fas fa-calendar"></i>Book a Visit</button>
+        <button class="btn btn-outline" onclick="showToast('Connecting you with the owner...','info')"><i class="fas fa-phone"></i>Contact Owner</button>
+        <button class="btn btn-ghost" onclick="showToast('Added to wishlist!','success')"><i class="fas fa-heart"></i>Wishlist</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LOGIN / SIGNUP MODAL -->
+<div class="modal-overlay" id="login-modal">
+  <div class="modal" style="max-width:460px;">
+    <div class="modal-header">
+      <h3>Welcome to NestVault</h3>
+      <button class="modal-close" onclick="closeModal('login-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="auth-tabs">
+        <div class="auth-tab active" onclick="switchAuthTab('login')">Login</div>
+        <div class="auth-tab" onclick="switchAuthTab('signup')">Sign Up</div>
+      </div>
+      <div class="auth-panel active" id="panel-login">
+        <div class="form-group"><label>Email / Phone</label><input type="text" id="l-email" placeholder="email@example.com or 9876543210"></div>
+        <div class="form-group">
+          <label>Password</label>
+          <div class="pw-wrap">
+            <input type="password" id="l-pass" placeholder="Enter your password" style="width:100%;padding-right:44px;">
+            <button class="pw-toggle" onclick="togglePW('l-pass',this)"><i class="fas fa-eye"></i></button>
+          </div>
+        </div>
+        <div style="text-align:right;margin-bottom:20px;"><a href="#" style="font-size:13px;color:var(--gold);">Forgot password?</a></div>
+        <button class="btn btn-gold" style="width:100%;justify-content:center;" onclick="doLogin()">Login to NestVault</button>
+        <p style="text-align:center;font-size:13px;color:var(--text2);margin-top:16px;">Don't have an account? <a href="#" style="color:var(--gold);" onclick="switchAuthTab('signup')">Sign up</a></p>
+      </div>
+      <div class="auth-panel" id="panel-signup">
+        <div class="form-row">
+          <div class="form-group"><label>First Name</label><input type="text" id="s-fname" placeholder="Aman"></div>
+          <div class="form-group"><label>Last Name</label><input type="text" id="s-lname" placeholder="Sharma"></div>
+        </div>
+        <div class="form-group"><label>Email</label><input type="email" id="s-email" placeholder="aman@example.com"></div>
+        <div class="form-group"><label>Phone</label><input type="tel" id="s-phone" placeholder="+91 98765 43210"></div>
+        <div class="form-group">
+          <label>Password</label>
+          <div class="pw-wrap">
+            <input type="password" id="s-pass" placeholder="Min 8 characters" style="width:100%;padding-right:44px;">
+            <button class="pw-toggle" onclick="togglePW('s-pass',this)"><i class="fas fa-eye"></i></button>
+          </div>
+        </div>
+        <button class="btn btn-gold" style="width:100%;justify-content:center;" onclick="doSignup()">Create Account</button>
+        <p style="text-align:center;font-size:13px;color:var(--text2);margin-top:16px;">Already have an account? <a href="#" style="color:var(--gold);" onclick="switchAuthTab('login')">Login</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===================== DATA =====================
+const buyProperties = [
+  { id:1, name:"Prestige Towers", price:"₹1.4 Cr", priceNum:14000000, loc:"Baner, Pune", bhk:"3 BHK", area:"1,450 sq ft", furnished:"Semi-Furnished", type:"apartment", badge:"Premium", img:"https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=500&q=75", floor:"12th of 20", parking:"2 Covered", age:"New" },
+  { id:2, name:"Green Valley Homes", price:"₹45 Lakh", priceNum:4500000, loc:"Undri, Pune", bhk:"2 BHK", area:"850 sq ft", furnished:"Unfurnished", type:"budget", badge:"Budget", img:"https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=500&q=75", floor:"3rd of 8", parking:"1 Covered", age:"3 Years" },
+  { id:3, name:"Elan Villa Estate", price:"₹3.2 Cr", priceNum:32000000, loc:"Koregaon Park, Pune", bhk:"4 BHK Villa", area:"3,200 sq ft", furnished:"Fully Furnished", type:"villa", badge:"Luxury", img:"https://images.unsplash.com/photo-1613977257363-707ba9348227?w=500&q=75", floor:"Ground + 2", parking:"4 Covered", age:"1 Year" },
+  { id:4, name:"Tech Park Offices", price:"₹85 Lakh", priceNum:8500000, loc:"Hinjewadi, Pune", bhk:"Commercial", area:"1,100 sq ft", furnished:"Bare Shell", type:"commercial", badge:"Commercial", img:"https://images.unsplash.com/photo-1497366216548-37526070297c?w=500&q=75", floor:"5th of 15", parking:"2 Open", age:"New" },
+  { id:5, name:"Godrej Emerald", price:"₹88 Lakh", priceNum:8800000, loc:"Kharadi, Pune", bhk:"2 BHK", area:"940 sq ft", furnished:"Semi-Furnished", type:"apartment", badge:"New", img:"https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=500&q=75", floor:"7th of 18", parking:"1 Covered", age:"New" },
+  { id:6, name:"Shapoorji Galaxy", price:"₹1.1 Cr", priceNum:11000000, loc:"Hinjewadi, Pune", bhk:"3 BHK", area:"1,280 sq ft", furnished:"Unfurnished", type:"apartment", badge:"Verified", img:"https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&q=75", floor:"10th of 22", parking:"1 Covered", age:"New" }
+];
+
+const rentProperties = [
+  { id:7, name:"Amanora Gateway", price:"₹28,000/mo", loc:"Hadapsar, Pune", bhk:"2 BHK", area:"1,100 sq ft", furnished:"Fully Furnished", badge:"Verified", img:"https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=500&q=75", floor:"6th of 14", parking:"1 Covered", age:"2 Years" },
+  { id:8, name:"Megapolis Smart Home", price:"₹18,500/mo", loc:"Hinjewadi, Pune", bhk:"1 BHK", area:"640 sq ft", furnished:"Semi-Furnished", badge:"New", img:"https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=500&q=75", floor:"4th of 12", parking:"1 Open", age:"1 Year" },
+  { id:9, name:"Panchshil Eon", price:"₹45,000/mo", loc:"Kharadi, Pune", bhk:"3 BHK", area:"1,650 sq ft", furnished:"Fully Furnished", badge:"Premium", img:"https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=500&q=75", floor:"9th of 20", parking:"2 Covered", age:"3 Years" }
+];
+
+const builders = [
+  { name:"Prestige Group", years:35, rating:4.8, completed:250, ongoing:18 },
+  { name:"Godrej Properties", years:28, rating:4.7, completed:180, ongoing:22 },
+  { name:"Shapoorji Pallonji", years:45, rating:4.9, completed:320, ongoing:15 },
+  { name:"Panchshil Realty", years:20, rating:4.6, completed:95, ongoing:12 }
+];
+
+const projects = [
+  { name:"Prestige Sunrise Park", builder:"Prestige Group", priceRange:"₹85L – ₹1.6 Cr", status:"Under Construction", possession:"Dec 2026", img:"https://images.unsplash.com/photo-1486325212027-8081e485255e?w=500&q=75", amenities:["Pool","Gym","Clubhouse","Garden"] },
+  { name:"Godrej Forest Grove", builder:"Godrej Properties", priceRange:"₹72L – ₹1.2 Cr", status:"Near Possession", possession:"Mar 2026", img:"https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=500&q=75", amenities:["Pool","Gym","Kids Play","Tennis"] },
+  { name:"Shapoorji Joyville", builder:"Shapoorji Pallonji", priceRange:"₹55L – ₹95L", status:"New Launch", possession:"Jun 2027", img:"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=500&q=75", amenities:["Gym","Library","Amphitheater","Yoga"] }
+];
+
+const societies = [
+  { name:"Amanora Township", maintenance:"₹3.5/sq ft", rating:4.6, gym:true, pool:true, security:true, parking:true, lift:true, nearby:[{name:"Symbiosis School",dist:"0.8 km"},{name:"Ruby Hall Clinic",dist:"1.2 km"},{name:"Phoenix Mall",dist:"1.5 km"}] },
+  { name:"Magarpatta City", maintenance:"₹2.8/sq ft", rating:4.8, gym:true, pool:true, security:true, parking:true, lift:true, nearby:[{name:"Magarpatta City School",dist:"0.3 km"},{name:"Columbia Asia",dist:"2.0 km"},{name:"Amanora Mall",dist:"0.5 km"}] },
+  { name:"Nanded City", maintenance:"₹2.2/sq ft", rating:4.3, gym:true, pool:false, security:true, parking:true, lift:true, nearby:[{name:"DAV School",dist:"0.6 km"},{name:"Sanjeevan Hospital",dist:"1.8 km"},{name:"SP Infocity",dist:"3.0 km"}] }
+];
+
+const localities = [
+  { name:"Baner", city:"Pune, Maharashtra", connectivity:88, safety:82, lifestyle:90, infra:85, avgPrice:"₹9,200/sq ft", trend:"+14%", up:true },
+  { name:"Hinjewadi", city:"Pune, Maharashtra", connectivity:75, safety:78, lifestyle:72, infra:80, avgPrice:"₹7,800/sq ft", trend:"+18%", up:true },
+  { name:"Wakad", city:"Pune, Maharashtra", connectivity:80, safety:80, lifestyle:78, infra:82, avgPrice:"₹8,400/sq ft", trend:"+15%", up:true },
+  { name:"Koregaon Park", city:"Pune, Maharashtra", connectivity:85, safety:88, lifestyle:95, infra:90, avgPrice:"₹13,500/sq ft", trend:"+8%", up:true },
+  { name:"Kothrud", city:"Pune, Maharashtra", connectivity:82, safety:86, lifestyle:85, infra:88, avgPrice:"₹10,800/sq ft", trend:"+10%", up:true },
+  { name:"Kharadi", city:"Pune, Maharashtra", connectivity:78, safety:76, lifestyle:74, infra:79, avgPrice:"₹8,100/sq ft", trend:"+12%", up:true }
+];
+
+const testimonials = [
+  { text:"NestVault made buying our first home completely stress-free. The verified listings and transparent pricing saved us so much time. Highly recommend!", name:"Priya & Rahul Desai", role:"Homebuyers, Baner", rating:5 },
+  { text:"As an investor, I rely on NestVault's market insights. Their data is spot-on and helped me pick the right locality at the right time.", name:"Vikram Joshi", role:"Property Investor, Mumbai", rating:5 },
+  { text:"Found a beautiful 3BHK in Kharadi within a week. The team was incredibly helpful and professional throughout the entire process.", name:"Anita Kulkarni", role:"IT Professional, Pune", rating:4 },
+  { text:"The EMI calculator and comparison tools are genuinely useful. I compared 5 properties side by side before making my decision.", name:"Sameer Shah", role:"First-time Buyer, Hinjewadi", rating:5 },
+  { text:"Excellent service. Our property was listed and we got serious inquiries within days. Sold at a great price above market expectations!", name:"Deepa & Krishnan Nair", role:"Property Sellers, Koregaon Park", rating:5 }
+];
+
+const faqs = [
+  { q:"What documents are needed to buy a property?", a:"You'll need Aadhaar card, PAN card, income proof (salary slips/ITR), bank statements for the last 6 months, and property documents including sale deed, encumbrance certificate, and approved building plan." },
+  { q:"How does the property verification process work?", a:"Our team physically visits and verifies each listed property, cross-checks all legal documents with relevant authorities, and confirms the seller's ownership before granting the 'Verified' badge." },
+  { q:"Can I schedule a site visit through NestVault?", a:"Absolutely! Click 'Book a Visit' on any property listing and our local expert will coordinate a convenient time for your site visit, completely free of charge." },
+  { q:"What home loan assistance do you provide?", a:"We partner with 15+ leading banks and NBFCs to help you get the best interest rates. Our loan advisors guide you through documentation, eligibility checks, and the entire disbursement process." },
+  { q:"How do I list my property for sale/rent?", a:"Simply create an account, click 'Post Property', fill in the details, upload photos, and your listing will go live after a quick verification check—typically within 24 hours." }
+];
+
+const chartData = [
+  { month:"Dec", val:6800 },{ month:"Jan", val:7000 },{ month:"Feb", val:7100 },
+  { month:"Mar", val:6950 },{ month:"Apr", val:7180 },{ month:"May", val:7240 }
+];
+
+// ===================== INIT =====================
+window.addEventListener('DOMContentLoaded', () => {
+  setTimeout(() => {
+    const l = document.getElementById('loader');
+    l.style.opacity = '0';
+    setTimeout(() => l.style.display = 'none', 500);
+  }, 1600);
+
+  renderBuyGrid(buyProperties);
+  renderRentGrid();
+  renderBuilders();
+  renderProjects();
+  renderFlats();
+  renderLocalities();
+  renderTestimonials();
+  renderFAQ();
+  renderChart();
+  calcEMI();
+  initReveal();
+  initNavHighlight();
+  initCounters();
+  drawDonut(5000000, 8.5, 20);
+});
+
+// ===================== RENDER BUY =====================
+function renderBuyGrid(props) {
+  const g = document.getElementById('buy-grid');
+  g.innerHTML = props.map(p => `
+    <div class="prop-card reveal" onclick="openPropModal(${props.indexOf(p) < buyProperties.length ? 'buyProperties['+buyProperties.findIndex(x=>x.id===p.id)+']' : p})">
+      <div class="prop-img">
+        <img src="${p.img}" alt="${p.name}" loading="lazy">
+        <span class="prop-badge ${p.badge==='Premium'||p.badge==='Luxury'?'':p.badge==='New'?'new':'verified'}">${p.badge}</span>
+        <button class="prop-fav" onclick="event.stopPropagation();toggleFav(this)"><i class="fas fa-heart"></i></button>
+      </div>
+      <div class="prop-body">
+        <div class="prop-price">${p.price} <span>onwards</span></div>
+        <div class="prop-name">${p.name}</div>
+        <div class="prop-loc"><i class="fas fa-map-marker-alt" style="color:var(--gold);font-size:12px;"></i>${p.loc}</div>
+        <div class="prop-meta">
+          <div class="prop-meta-item"><i class="fas fa-bed"></i>${p.bhk}</div>
+          <div class="prop-meta-item"><i class="fas fa-ruler-combined"></i>${p.area}</div>
+          <div class="prop-meta-item"><i class="fas fa-couch"></i>${p.furnished}</div>
+        </div>
+        <div class="prop-actions">
+          <button class="btn btn-gold" onclick="event.stopPropagation();openPropModalIdx(${buyProperties.findIndex(x=>x.id===p.id)})">View Details</button>
+          <button class="btn btn-ghost" onclick="event.stopPropagation();showToast('Added to wishlist!','success')"><i class="fas fa-heart"></i></button>
+        </div>
+      </div>
+    </div>`).join('');
+  observeReveal();
+}
+
+function renderRentGrid() {
+  const g = document.getElementById('rent-grid');
+  g.innerHTML = rentProperties.map((p,i) => `
+    <div class="prop-card reveal">
+      <div class="prop-img">
+        <img src="${p.img}" alt="${p.name}" loading="lazy">
+        <span class="prop-badge ${p.badge==='Verified'?'verified':p.badge==='New'?'new':''}">${p.badge}</span>
+        <button class="prop-fav" onclick="toggleFav(this)"><i class="fas fa-heart"></i></button>
+      </div>
+      <div class="prop-body">
+        <div class="prop-price">${p.price}</div>
+        <div class="prop-name">${p.name}</div>
+        <div class="prop-loc"><i class="fas fa-map-marker-alt" style="color:var(--gold);font-size:12px;"></i>${p.loc}</div>
+        <div class="prop-meta">
+          <div class="prop-meta-item"><i class="fas fa-bed"></i>${p.bhk}</div>
+          <div class="prop-meta-item"><i class="fas fa-ruler-combined"></i>${p.area}</div>
+          <div class="prop-meta-item"><i class="fas fa-couch"></i>${p.furnished}</div>
+        </div>
+        <div class="prop-actions">
+          <button class="btn btn-gold" onclick="openPropModal(rentProperties[${i}])">View Details</button>
+          <button class="btn btn-ghost"><i class="fas fa-phone"></i></button>
+        </div>
+      </div>
+    </div>`).join('');
+  observeReveal();
+}
+
+function renderBuilders() {
+  document.getElementById('builders-grid').innerHTML = builders.map(b => `
+    <div class="builder-card reveal">
+      <div class="builder-avatar">${b.name.split(' ').map(w=>w[0]).join('').slice(0,2)}</div>
+      <div class="builder-name">${b.name}</div>
+      <div class="builder-rating">${'★'.repeat(Math.floor(b.rating))} ${b.rating}</div>
+      <div class="builder-stats">
+        <div class="builder-stat"><div class="num">${b.years}+</div><div class="lbl">Years</div></div>
+        <div class="builder-stat"><div class="num">${b.completed}</div><div class="lbl">Completed</div></div>
+        <div class="builder-stat"><div class="num">${b.ongoing}</div><div class="lbl">Ongoing</div></div>
+        <div class="builder-stat"><div class="num">4.${Math.floor(b.rating*10)%10}</div><div class="lbl">Rating</div></div>
+      </div>
+      <button class="btn btn-outline" style="width:100%;justify-content:center;margin-top:8px;" onclick="showToast('Viewing ${b.name} projects...','info')">View Projects</button>
+    </div>`).join('');
+  observeReveal();
+}
+
+function renderProjects() {
+  document.getElementById('projects-grid').innerHTML = projects.map(p => `
+    <div class="project-card reveal">
+      <div class="project-img">
+        <img src="${p.img}" alt="${p.name}" loading="lazy">
+        <div class="project-status">${p.status}</div>
+      </div>
+      <div class="project-body">
+        <div class="project-builder">${p.builder}</div>
+        <div class="project-name">${p.name}</div>
+        <div class="project-price">${p.priceRange}</div>
+        <div class="project-amenities">${p.amenities.map(a=>`<span class="amenity-tag">${a}</span>`).join('')}</div>
+        <div class="project-footer">
+          <span><i class="fas fa-calendar" style="color:var(--gold);margin-right:4px;"></i>${p.possession}</span>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-ghost" style="padding:7px 12px;font-size:12px;" onclick="showToast('Brochure downloading...','info')"><i class="fas fa-download"></i></button>
+            <button class="btn btn-gold" style="padding:7px 14px;font-size:12px;" onclick="showToast('Visit scheduled!','success')">Visit</button>
+          </div>
+        </div>
+      </div>
+    </div>`).join('');
+  observeReveal();
+}
+
+function renderFlats() {
+  document.getElementById('flats-grid').innerHTML = societies.map(s => `
+    <div class="society-card reveal">
+      <div class="society-header">
+        <div>
+          <div class="society-name">${s.name}</div>
+          <div style="font-size:13px;color:var(--text2);margin-top:2px;">Maintenance: ${s.maintenance}/mo</div>
+        </div>
+        <div class="society-rating"><i class="fas fa-star"></i> ${s.rating}</div>
+      </div>
+      <div class="society-features">
+        <div class="society-feat"><i class="fas fa-dumbbell ${s.gym?'feat-check':'feat-x'}"></i>Gym ${s.gym?'✓':'✗'}</div>
+        <div class="society-feat"><i class="fas fa-swimming-pool ${s.pool?'feat-check':'feat-x'}"></i>Pool ${s.pool?'✓':'✗'}</div>
+        <div class="society-feat"><i class="fas fa-shield-alt feat-check"></i>Security ✓</div>
+        <div class="society-feat"><i class="fas fa-car feat-check"></i>Parking ✓</div>
+        <div class="society-feat"><i class="fas fa-elevator feat-check"></i>Lift ✓</div>
+        <div class="society-feat"><i class="fas fa-wifi feat-check"></i>WiFi Ready</div>
+      </div>
+      <div class="society-nearby">
+        <h4>Nearby</h4>
+        ${s.nearby.map(n=>`<div class="nearby-item"><span>${n.name}</span><span class="nearby-dist">${n.dist}</span></div>`).join('')}
+      </div>
+    </div>`).join('');
+  observeReveal();
+}
+
+function renderLocalities() {
+  document.getElementById('localities-grid').innerHTML = localities.map(l => `
+    <div class="locality-card reveal">
+      <div class="locality-name">${l.name}</div>
+      <div class="locality-city"><i class="fas fa-map-marker-alt" style="color:var(--gold);margin-right:4px;font-size:11px;"></i>${l.city}</div>
+      <div class="score-row"><span class="score-label">Connectivity</span><div class="score-bar"><div class="score-fill" style="width:${l.connectivity}%"></div></div><span class="score-val">${l.connectivity}</span></div>
+      <div class="score-row"><span class="score-label">Safety</span><div class="score-bar"><div class="score-fill" style="width:${l.safety}%"></div></div><span class="score-val">${l.safety}</span></div>
+      <div class="score-row"><span class="score-label">Lifestyle</span><div class="score-bar"><div class="score-fill" style="width:${l.lifestyle}%"></div></div><span class="score-val">${l.lifestyle}</span></div>
+      <div class="score-row"><span class="score-label">Infrastructure</span><div class="score-bar"><div class="score-fill" style="width:${l.infra}%"></div></div><span class="score-val">${l.infra}</span></div>
+      <div class="locality-price">
+        <div><div style="font-size:11px;color:var(--text2);">Avg Price</div><div style="font-size:16px;font-weight:600;color:var(--gold);">${l.avgPrice}</div></div>
+        <div class="price-trend ${l.up?'':'price-down'}"><i class="fas fa-arrow-${l.up?'up':'down'}"></i> ${l.trend} YoY</div>
+      </div>
+    </div>`).join('');
+  observeReveal();
+}
+
+function renderTestimonials() {
+  const track = document.getElementById('test-track');
+  track.innerHTML = testimonials.map(t => `
+    <div class="testimonial-card">
+      <div class="stars">${'★'.repeat(t.rating)}${'☆'.repeat(5-t.rating)}</div>
+      <div class="test-quote">"</div>
+      <div class="test-text">${t.text}</div>
+      <div class="test-author">
+        <div class="test-avatar">${t.name.split(' ').map(w=>w[0]).join('').slice(0,2)}</div>
+        <div><div class="test-name">${t.name}</div><div class="test-role">${t.role}</div></div>
+      </div>
+    </div>`).join('');
+  const dots = document.getElementById('test-dots');
+  dots.innerHTML = testimonials.map((_,i) => `<div class="dot ${i===0?'active':''}" onclick="goSlide(${i})"></div>`).join('');
+}
+
+function renderFAQ() {
+  document.getElementById('faq-container').innerHTML = faqs.map((f,i) => `
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFAQ(this,${i})">
+        <span>${f.q}</span><span class="faq-icon">+</span>
+      </div>
+      <div class="faq-a" id="faq-a-${i}">${f.a}</div>
+    </div>`).join('');
+}
+
+function renderChart() {
+  const bars = document.getElementById('chart-bars');
+  const max = Math.max(...chartData.map(d=>d.val));
+  bars.innerHTML = chartData.map(d => `
+    <div class="chart-bar-wrap">
+      <div class="chart-bar" style="height:${(d.val/max)*120}px" title="₹${d.val}/sq ft"></div>
+      <div class="chart-bar-lbl">${d.month}</div>
+    </div>`).join('');
+}
+
+// ===================== EMI =====================
+function calcEMI() {
+  const P = parseInt(document.getElementById('loan-amt').value);
+  const r = parseFloat(document.getElementById('interest').value)/12/100;
+  const n = parseInt(document.getElementById('tenure').value)*12;
+  const emi = P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+  const total = emi*n;
+  const interest = total-P;
+  document.getElementById('loan-display').textContent = '₹'+P.toLocaleString('en-IN');
+  document.getElementById('rate-display').textContent = parseFloat(document.getElementById('interest').value).toFixed(1)+'%';
+  document.getElementById('tenure-display').textContent = document.getElementById('tenure').value+' Years';
+  document.getElementById('emi-monthly').textContent = '₹'+Math.round(emi).toLocaleString('en-IN');
+  document.getElementById('emi-principal').textContent = '₹'+P.toLocaleString('en-IN');
+  document.getElementById('emi-interest').textContent = '₹'+Math.round(interest).toLocaleString('en-IN');
+  document.getElementById('emi-total').textContent = '₹'+Math.round(total).toLocaleString('en-IN');
+  drawDonut(P, parseFloat(document.getElementById('interest').value), parseInt(document.getElementById('tenure').value));
+}
+
+function drawDonut(P, rate, years) {
+  const canvas = document.getElementById('emi-donut');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const r = parseFloat(rate)/12/100;
+  const n = years*12;
+  const emi = P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+  const total = emi*n;
+  const interest = total-P;
+  const pPct = P/total;
+  const iPct = interest/total;
+  ctx.clearRect(0,0,180,180);
+  const cx=90,cy=90,rad=70,lw=18;
+  function arc(start,end,color){
+    ctx.beginPath();
+    ctx.arc(cx,cy,rad,start,end);
+    ctx.lineWidth=lw;
+    ctx.strokeStyle=color;
+    ctx.stroke();
+  }
+  ctx.beginPath(); ctx.arc(cx,cy,rad,0,Math.PI*2); ctx.lineWidth=lw; ctx.strokeStyle='rgba(255,255,255,0.06)'; ctx.stroke();
+  arc(-Math.PI/2, -Math.PI/2+pPct*Math.PI*2, '#C9A84C');
+  arc(-Math.PI/2+pPct*Math.PI*2, -Math.PI/2+Math.PI*2, 'rgba(201,168,76,0.25)');
+  ctx.fillStyle = '#C9A84C'; ctx.font = '700 13px DM Sans'; ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText(Math.round(pPct*100)+'%', cx, cy-8);
+  ctx.fillStyle = 'rgba(201,168,76,0.6)'; ctx.font = '11px DM Sans';
+  ctx.fillText('Principal', cx, cy+8);
+}
+
+// ===================== SLIDER =====================
+let slideIdx = 0;
+function slideTest(dir) {
+  const cards = document.querySelectorAll('.testimonial-card');
+  const track = document.getElementById('test-track');
+  slideIdx = Math.max(0, Math.min(slideIdx + dir, testimonials.length - 1));
+  goSlide(slideIdx);
+}
+function goSlide(idx) {
+  slideIdx = idx;
+  const track = document.getElementById('test-track');
+  const isMobile = window.innerWidth < 768;
+  const cardW = isMobile ? 90 : 33.33;
+  track.style.transform = `translateX(-${idx * cardW}%)`;
+  document.querySelectorAll('.dot').forEach((d,i) => d.classList.toggle('active', i===idx));
+}
+
+// ===================== FILTER =====================
+function filterProp(btn, type) {
+  document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  const filtered = type === 'all' ? buyProperties : buyProperties.filter(p => p.type === type);
+  renderBuyGrid(filtered);
+}
+
+// ===================== MODALS =====================
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.querySelectorAll('.modal-overlay').forEach(m => {
+  m.addEventListener('click', e => { if(e.target === m) closeModal(m.id); });
+});
+
+let propData = [];
+function openPropModalIdx(idx) {
+  openPropModal(buyProperties[idx]);
+}
+function openPropModal(p) {
+  document.getElementById('modal-title').textContent = p.name;
+  document.getElementById('modal-price').textContent = p.price;
+  document.getElementById('modal-name').textContent = p.name;
+  document.getElementById('modal-loc').textContent = '📍 ' + p.loc;
+  document.getElementById('modal-bhk').textContent = p.bhk;
+  document.getElementById('modal-area').textContent = p.area;
+  document.getElementById('modal-floor').textContent = p.floor || '5th of 15';
+  document.getElementById('modal-parking').textContent = p.parking || '1 Covered';
+  document.getElementById('modal-furnished').textContent = p.furnished;
+  document.getElementById('modal-age').textContent = p.age || 'New';
+  document.getElementById('modal-img-main').src = p.img;
+  openModal('prop-modal');
+}
+
+// AUTH
+function switchAuthTab(tab) {
+  document.querySelectorAll('.auth-tab').forEach((t,i) => t.classList.toggle('active', (i===0&&tab==='login')||(i===1&&tab==='signup')));
+  document.getElementById('panel-login').classList.toggle('active', tab==='login');
+  document.getElementById('panel-signup').classList.toggle('active', tab==='signup');
+}
+function togglePW(id, btn) {
+  const inp = document.getElementById(id);
+  if(inp.type==='password') { inp.type='text'; btn.innerHTML='<i class="fas fa-eye-slash"></i>'; }
+  else { inp.type='password'; btn.innerHTML='<i class="fas fa-eye"></i>'; }
+}
+function doLogin() {
+  const e = document.getElementById('l-email').value;
+  const p = document.getElementById('l-pass').value;
+  if(!e||!p) { showToast('Please fill in all fields','error'); return; }
+  closeModal('login-modal');
+  showToast('Welcome back to NestVault!','success');
+}
+function doSignup() {
+  const fn = document.getElementById('s-fname').value;
+  const em = document.getElementById('s-email').value;
+  if(!fn||!em) { showToast('Please fill in all fields','error'); return; }
+  closeModal('login-modal');
+  showToast('Account created! Welcome to NestVault!','success');
+}
+
+// ===================== FAQ =====================
+function toggleFAQ(el, i) {
+  const ans = document.getElementById('faq-a-'+i);
+  const isOpen = el.classList.contains('open');
+  document.querySelectorAll('.faq-q').forEach(q=>q.classList.remove('open'));
+  document.querySelectorAll('.faq-a').forEach(a=>a.classList.remove('open'));
+  if(!isOpen) { el.classList.add('open'); ans.classList.add('open'); }
+}
+
+// ===================== CONTACT =====================
+function submitContact() {
+  let valid = true;
+  const n = document.getElementById('c-name').value;
+  const e = document.getElementById('c-email').value;
+  const p = document.getElementById('c-phone').value;
+  const m = document.getElementById('c-msg').value;
+  const show = (id,show) => { document.getElementById(id).style.display = show?'block':'none'; };
+  show('c-name-err', !n); if(!n) valid=false;
+  show('c-email-err', !e||!/\S+@\S+\.\S+/.test(e)); if(!e||!/\S+@\S+\.\S+/.test(e)) valid=false;
+  show('c-phone-err', !p||p.length<10); if(!p||p.length<10) valid=false;
+  show('c-msg-err', !m); if(!m) valid=false;
+  if(valid) { showToast('Message sent! We\'ll contact you within 24 hours.','success'); document.getElementById('c-name').value=''; document.getElementById('c-email').value=''; document.getElementById('c-phone').value=''; document.getElementById('c-msg').value=''; }
+}
+
+// ===================== TOAST =====================
+function showToast(msg, type='info') {
+  const icons = {success:'fas fa-check-circle', error:'fas fa-times-circle', info:'fas fa-bell'};
+  const t = document.createElement('div');
+  t.className = `toast ${type}`;
+  t.innerHTML = `<i class="toast-icon ${icons[type]}"></i><span>${msg}</span>`;
+  document.getElementById('toast-container').appendChild(t);
+  setTimeout(()=>{ t.style.animation='slideOut 0.3s ease forwards'; setTimeout(()=>t.remove(),300); }, 3000);
+}
+
+// ===================== UTILS =====================
+function toggleFav(btn) { btn.classList.toggle('active'); }
+function doSearch() {
+  const loc = document.getElementById('search-loc').value;
+  showToast(loc ? `Searching properties in ${loc}...` : 'Please enter a location to search','info');
+}
+function setSearchTab(el, type) {
+  document.querySelectorAll('.search-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+}
+function toggleMobileNav() {
+  const mn = document.getElementById('mobile-nav');
+  mn.style.display = mn.style.display==='none' ? 'block' : 'none';
+}
+function subscribeNewsletter() {
+  const e = document.getElementById('nl-email').value;
+  if(!e||!/\S+@\S+\.\S+/.test(e)) { showToast('Please enter a valid email','error'); return; }
+  document.getElementById('nl-email').value='';
+  showToast('Subscribed! You\'ll receive our latest updates.','success');
+}
+
+// DARK MODE
+document.getElementById('theme-toggle').addEventListener('click', () => {
+  document.body.classList.toggle('light-mode');
+  const icon = document.getElementById('theme-icon');
+  icon.className = document.body.classList.contains('light-mode') ? 'fas fa-sun' : 'fas fa-moon';
+});
+
+// BACK TO TOP
+window.addEventListener('scroll', () => {
+  document.getElementById('back-top').classList.toggle('show', window.scrollY > 400);
+});
+
+// NAV HIGHLIGHT
+function initNavHighlight() {
+  const links = document.querySelectorAll('.nav-links a');
+  const sections = document.querySelectorAll('section[id]');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if(e.isIntersecting) {
+        links.forEach(l => l.classList.toggle('active', l.getAttribute('href')==='#'+e.target.id));
+      }
+    });
+  }, {threshold:0.3});
+  sections.forEach(s => obs.observe(s));
+}
+
+// REVEAL ANIMATION
+function initReveal() {
+  observeReveal();
+}
+function observeReveal() {
+  const els = document.querySelectorAll('.reveal:not(.observed)');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, {threshold:0.1});
+  els.forEach(el => { el.classList.add('observed'); obs.observe(el); });
+}
+
+// COUNTERS
+function initCounters() {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if(!entry.isIntersecting) return;
+      const el = entry.target;
+      const target = parseInt(el.dataset.target);
+      const suffix = el.dataset.suffix || (el.classList.contains('counter') && el.closest('.hero-content') ? (el.dataset.target==='98'?'%':'+'):'');
+      let cur = 0;
+      const step = target/80;
+      const interval = setInterval(()=>{
+        cur = Math.min(cur+step, target);
+        el.textContent = Math.floor(cur).toLocaleString('en-IN')+(el.dataset.target==='98'?'%':'+');
+        if(cur>=target) clearInterval(interval);
+      }, 16);
+      obs.unobserve(el);
+    });
+  }, {threshold:0.5});
+  document.querySelectorAll('.counter, .counter2').forEach(el => obs.observe(el));
+}
+</script>
+</body>
+</html>
